@@ -1,0 +1,54 @@
+# Order Flow Trading Bot Configuration
+
+[trading]
+# Trading instrument - change as needed
+symbol = NIFTY
+exchange = NFO
+product_type = MARGIN
+lot_size = 75
+
+# Dhan security ID for the trading instrument
+# Look up from Dhan's security master: https://dhanhq.co/docs/v2
+security_id = 13
+
+# Trading mode - PAPER or LIVE
+mode = PAPER
+
+[ Dhan ]
+# Dhan API credentials - get from https://dhanhq.co
+# Requires static IP whitelisting on Dhan dashboard
+access_token = YOUR_DHAN_ACCESS_TOKEN
+client_id = YOUR_DHAN_CLIENT_ID
+
+[strategy]
+# Order flow parameters
+volume_profile_bins = 20
+delta_threshold = 0.6
+vwap_period = 100
+min_volume_for_signal = 500
+
+# Entry parameters
+entry_timeframe_seconds = 60
+pullback_percentage = 0.3
+
+# Exit parameters
+profit_target_percentage = 0.5
+stop_loss_percentage = 0.3
+trailing_stop_enabled = true
+trailing_stop_percentage = 0.2
+
+[risk]
+# Risk management
+max_position_size = 1
+max_daily_loss = 10000
+max_trades_per_day = 10
+max_open_positions = 1
+
+# Position sizing
+use_fixed_quantity = true
+fixed_quantity = 1
+
+[logging]
+level = INFO
+log_file = logs/trading_bot.log
+console_output = true
